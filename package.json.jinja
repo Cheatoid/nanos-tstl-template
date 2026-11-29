@@ -3,6 +3,7 @@
 	"name": "{{ project_slug }}",
 	"version": "0.1.0",
 	"scripts": {
+		"prebuild": "node scripts/fetch-types.mjs",
 		"build": "npx tstl && npm run deploy",
 		"clean": "node -e \"for (const d of ['dist', 'Client', 'Server', 'Shared']) require('node:fs').rmSync(d, { recursive: true, force: true })\"",
 		"deploy": "node scripts/deploy.mjs",
