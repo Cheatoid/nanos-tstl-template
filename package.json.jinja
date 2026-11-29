@@ -3,7 +3,6 @@
 	"name": "{{ project_slug }}",
 	"version": "0.1.0",
 	"scripts": {
-		"prebuild": "node scripts/fetch-types.mjs",
 		"build": "npx tstl && npm run deploy",
 		"clean": "node -e \"for (const d of ['dist', 'Client', 'Server', 'Shared']) require('node:fs').rmSync(d, { recursive: true, force: true })\"",
 		"deploy": "node scripts/deploy.mjs",
@@ -19,6 +18,7 @@
 		"setup": "npm install --force & npx npm-check-updates --upgrade & npm install --force & node -v & npx tsc -v & npx tstl -v"
 	},
 	"devDependencies": {
+		"@cheatoid/nanos-tstl-types": "^0.0.0-2",
 		"@cheatoid/tstl-extensions": "^1.2.0",
 		"@eslint/js": "^10.0.1",
 		"@types/node": "^26.6.11",

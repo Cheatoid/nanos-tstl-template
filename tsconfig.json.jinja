@@ -10,12 +10,13 @@
 		"esModuleInterop": true,
 		"allowSyntheticDefaultImports": true,
 		// Do not set "typeRoots" here: overriding it stops "types" entries from
-		// resolving inside node_modules (TS2688). types/ folder is picked up via "include".
+		// resolving inside node_modules (TS2688).
 		// The explicit "types" allowlist below is what keeps this project free of Node/DOM globals:
-		// only these two packages are auto-included, and none of them reference lib.dom.
+		// only these packages are auto-included, and none of them reference lib.dom.
 		"types": [
 			"@typescript-to-lua/language-extensions",
-			"lua-types/5.4"
+			"lua-types/5.4",
+			"@cheatoid/nanos-tstl-types"
 		],
 		"rootDir": "./src",
 		"outDir": "./",
@@ -48,8 +49,7 @@
 		"plugins": []
 	},
 	"include": [
-		"src",
-		"types"
+		"src"
 	],
 	"exclude": [
 		"dist",
