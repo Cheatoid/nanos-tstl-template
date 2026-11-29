@@ -1,13 +1,15 @@
 # nanos-tstl-template
 
 [![npm](https://img.shields.io/npm/v/@cheatoid/nanos-tstl-types)](https://www.npmjs.com/package/@cheatoid/nanos-tstl-types)
-[![TypeScriptToLua](https://img.shields.io/github/v/release/TypeScriptToLua/TypeScriptToLua?label=TypeScriptToLua)](https://typescripttolua.github.io/)
+[![typescript-to-lua](https://img.shields.io/npm/v/typescript-to-lua)](https://www.npmjs.com/package/typescript-to-lua)
+[![luck](https://img.shields.io/github/v/release/esoware/luck)](https://github.com/esoware/luck)
 
 A [copier](https://copier.readthedocs.io/) template that scaffolds a
-TypeScriptToLua project for Nanos World. Generated projects get a
-`src/{Client,Server,Shared}` layout, Lua output in place, ESLint and Prettier
-for TypeScript, `luck` for Lua checks, and Nanos World API declarations from
-npm.
+TypeScriptToLua project for [Nanos World](https://nanos.world/). Generated
+projects get a `src/{Client,Server,Shared}` layout, configurable Lua output
+(in place or `dist/`), ESLint and Prettier for TypeScript,
+[luck](https://github.com/esoware/luck) for Lua checks, and Nanos World API
+declarations from npm.
 
 ## Requirements
 
@@ -32,7 +34,7 @@ npm run build
 pass only `project_name`. Useful flags:
 
 - `--skip-tasks`: skip the template's `git init` task
-- `--vcs-ref=v0.3.4`: pin a template version instead of latest `main`
+- `--vcs-ref=v0.3.5`: pin a template version instead of latest `main`
 - `-d out_dir=./dist`: emit Lua into `dist/` instead of in place (see below)
 
 ### Output directory
