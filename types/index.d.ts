@@ -1,0 +1,1 @@
+../../tstl-gen/types/index.d.ts

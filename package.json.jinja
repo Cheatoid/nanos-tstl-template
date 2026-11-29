@@ -1,0 +1,38 @@
+{
+	"private": true,
+	"name": "{{ project_slug }}",
+	"version": "0.1.0",
+	"scripts": {
+		"build": "npx tstl && npm run deploy",
+		"clean": "node -e \"for (const d of ['dist', 'Client', 'Server', 'Shared']) require('node:fs').rmSync(d, { recursive: true, force: true })\"",
+		"deploy": "node scripts/deploy.mjs",
+		"dev": "nodemon --watch src --ext ts,html --exec \"npm run build\"",
+		"format": "npx prettier --write .",
+		"format:check": "npx prettier --check .",
+		"lint": "npx eslint .",
+		"lua:lint": "luck lint Client/ Server/ Shared/",
+		"lua:check": "luck check Client/ Server/ Shared/",
+		"lua:fmt": "luck fmt --check Client/ Server/ Shared/",
+		"watch": "npx tstl --watch",
+		"rebuild": "npm cache clean --force & npm install --force & npm update --force & npm run clean & npm run build",
+		"setup": "npm install --force & npx npm-check-updates --upgrade & npm install --force & node -v & npx tsc -v & npx tstl -v"
+	},
+	"devDependencies": {
+		"@cheatoid/tstl-extensions": "^1.2.0",
+		"@eslint/js": "^10.0.1",
+		"@types/node": "^26.6.11",
+		"@typescript-eslint/eslint-plugin": "^8.73.0",
+		"@typescript-eslint/parser": "^8.73.0",
+		"@typescript-to-lua/language-extensions": "^1.19.0",
+		"@typescript/native": "npm:typescript@^7.0.2",
+		"eslint": "^10.15.0",
+		"lua-types": "^2.14.1",
+		"nodemon": "^3.1.14",
+		"npm-check-updates": "^23.1.1",
+		"prettier": "^3.10.1",
+		"ts-node": "^10.9.2",
+		"typescript": "npm:@typescript/typescript6@^6.0.2",
+		"typescript-eslint": "^8.73.0",
+		"typescript-to-lua": "^1.37.2"
+	}
+}

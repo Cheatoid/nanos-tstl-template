@@ -1,0 +1,83 @@
+{
+	"$schema": "https://github.com/TypeScriptToLua/TypeScriptToLua/raw/master/tsconfig-schema.json",
+	"compilerOptions": {
+		"ignoreDeprecations": "6.0",
+		"target": "ESNext",
+		"lib": [
+			"ESNext"
+		],
+		"module": "CommonJS",
+		"esModuleInterop": true,
+		"allowSyntheticDefaultImports": true,
+		// Do not set "typeRoots" here: overriding it stops "types" entries from
+		// resolving inside node_modules (TS2688). types/ folder is picked up via "include".
+		// The explicit "types" allowlist below is what keeps this project free of Node/DOM globals:
+		// only these two packages are auto-included, and none of them reference lib.dom.
+		"types": [
+			"@typescript-to-lua/language-extensions",
+			"lua-types/5.4"
+		],
+		"rootDir": "./src",
+		"outDir": "./",
+		"skipLibCheck": true,
+		"sourceMap": false,
+		"removeComments": false,
+		"noEmit": false,
+		"noEmitOnError": false,
+		"allowUnreachableCode": false,
+		"allowUnusedLabels": false,
+		"strict": true,
+		"alwaysStrict": true,
+		"strictFunctionTypes": true,
+		"strictNullChecks": false,
+		"strictPropertyInitialization": false,
+		"strictBindCallApply": false,
+		"noImplicitAny": false,
+		"noImplicitThis": true,
+		// "noUncheckedIndexedAccess": true,
+		"noLib": false,
+		"noResolve": false,
+		"resolveJsonModule": true,
+		"forceConsistentCasingInFileNames": true,
+		// "preserveConstEnums": false,
+		// "declaration": false,
+		// "declarationMap": false,
+		// "composite": false,
+		"emitDecoratorMetadata": true,
+		"experimentalDecorators": true,
+		"plugins": []
+	},
+	"include": [
+		"src",
+		"types"
+	],
+	"exclude": [
+		"dist",
+		"node_modules",
+		"out",
+		"plugins",
+		"scripts"
+	],
+	"tstl": {
+		"buildMode": "default",
+		"extension": ".lua",
+		"luaTarget": "5.4",
+		"noImplicitGlobalVariables": true,
+		"noImplicitSelf": true,
+		"noHeader": true,
+		"lua51AllowTryCatchInAsyncAwait": false,
+		"luaLibImport": "require",
+		"sourceMapTraceback": false,
+		"tstlVerbose": true,
+		"measurePerformance": false,
+		"luaPlugins": [
+			// {
+			// 	"name": "@cheatoid/tstl-extensions/index.js"
+			// },
+			{
+				"name": "./plugins/rewrite-requires.ts"
+			}
+		],
+		"noResolvePaths": []
+	}
+}

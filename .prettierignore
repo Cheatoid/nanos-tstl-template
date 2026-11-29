@@ -1,0 +1,6 @@
+dist/
+node_modules/
+out/
+plugins/
+types/
+package-lock.json
