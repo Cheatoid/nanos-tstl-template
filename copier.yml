@@ -3,6 +3,7 @@ _subdirectory: ""
 _templates_suffix: ".jinja"
 _exclude:
   - copier.yml
+  - README.md
   - ".git"
   - "node_modules"
   - "dist"
