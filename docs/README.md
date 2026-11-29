@@ -29,7 +29,18 @@ npm run build
 pass only `project_name`. Useful flags:
 
 - `--skip-tasks`: skip the template's `git init` task
-- `--vcs-ref=v0.3.1`: pin a template version instead of latest `main`
+- `--vcs-ref=v0.3.4`: pin a template version instead of latest `main`
+- `-d out_dir=./dist`: emit Lua into `dist/` instead of in place (see below)
+
+### Output directory
+
+By default tstl emits Lua in place: `src/{Client,Server,Shared}` maps onto
+`{Client,Server,Shared}` at the package root. Passing `out_dir=./dist` emits
+into `dist/{Client,Server,Shared}` instead; `npm run deploy` then syncs those
+folders back to the package root alongside the UI assets and
+`lualib_bundle.lua`. The `lua:lint` / `lua:check` / `lua:fmt` scripts follow
+the chosen directory automatically. `deploy.mjs` reads `outDir` from
+`tsconfig.json` at runtime, so it works for both choices without templating.
 
 Copier writes `.copier-answers.yml` into the project, recording the template
 URL and commit.
