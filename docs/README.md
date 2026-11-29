@@ -1,11 +1,11 @@
 # nanos-tstl-template
 
-[![npm](https://img.shields.io/npm/v/@cheatoid/nanos-tstl-types)](https://www.npmjs.com/package/@cheatoid/nanos-tstl-types)
-[![typescript-to-lua](https://img.shields.io/npm/v/typescript-to-lua)](https://www.npmjs.com/package/typescript-to-lua)
-[![luck](https://img.shields.io/github/v/release/esoware/luck)](https://github.com/esoware/luck)
+[![nanos-tstl-types npm](https://img.shields.io/npm/v/@cheatoid/nanos-tstl-types?label=nanos-tstl-types)](https://www.npmjs.com/package/@cheatoid/nanos-tstl-types)
+[![typescript-to-lua npm](https://img.shields.io/npm/v/typescript-to-lua?label=typescript--to--lua)](https://www.npmjs.com/package/typescript-to-lua)
+[![luck release](https://img.shields.io/github/v/release/esoware/luck?label=luck)](https://github.com/esoware/luck)
 
 A [copier](https://copier.readthedocs.io/) template that scaffolds a
-TypeScriptToLua project for [Nanos World](https://nanos.world/). Generated
+TypeScriptToLua project for [Nanos World](https://nanos-world.com). Generated
 projects get a `src/{Client,Server,Shared}` layout, configurable Lua output
 (in place or `dist/`), ESLint and Prettier for TypeScript,
 [luck](https://github.com/esoware/luck) for Lua checks, and Nanos World API
