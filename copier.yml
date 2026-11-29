@@ -20,6 +20,14 @@ project_slug:
   help: "Package/directory name (kebab-case, no spaces)"
   default: "{{ project_name | lower | replace(' ', '-') }}"
 
+out_dir:
+  type: str
+  help: "Directory tstl emits Lua into. './' emits in place (Client/, Server/, Shared/ at package root); './dist' emits into dist/ and deploy copies it out."
+  default: "./"
+  choices:
+    - "./"
+    - "./dist"
+
 _answers_file: .copier-answers.yml
 
 _tasks:
