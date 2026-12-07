@@ -10,9 +10,6 @@
 		"format": "npx prettier --write .",
 		"format:check": "npx prettier --check .",
 		"lint": "npx eslint .",
-		"lua:lint": "luck lint {% if out_dir == './' %}Client/ Server/ Shared/{% else %}dist/{% endif %}",
-		"lua:check": "luck check {% if out_dir == './' %}Client/ Server/ Shared/{% else %}dist/{% endif %}",
-		"lua:fmt": "luck fmt --check {% if out_dir == './' %}Client/ Server/ Shared/{% else %}dist/{% endif %}",
 		"watch": "npx tstl --watch",
 		"rebuild": "npm cache clean --force & npm install --force & npm update --force & npm run clean & npm run build",
 		"setup": "npm install --force & npx npm-check-updates --upgrade & npm install --force & node -v & npx tsc -v & npx tstl -v"
@@ -22,18 +19,18 @@
 		"@cheatoid/tstl-extensions": "^1.2.0",
 		"@eslint/js": "^10.0.1",
 		"@types/node": "^26.6.11",
-		"@typescript-eslint/eslint-plugin": "^8.73.0",
-		"@typescript-eslint/parser": "^8.73.0",
+		"@typescript-eslint/eslint-plugin": "^8.75.0",
+		"@typescript-eslint/parser": "^8.75.0",
 		"@typescript-to-lua/language-extensions": "^1.19.0",
 		"@typescript/native": "npm:typescript@^7.0.2",
-		"eslint": "^10.15.0",
-		"lua-types": "^2.14.1",
+		"eslint": "^10.16.0",
+		"lua-types": "^2.15.0",
 		"nodemon": "^3.1.14",
 		"npm-check-updates": "^23.1.1",
-		"prettier": "^3.10.1",
+		"prettier": "^3.10.2",
 		"ts-node": "^10.9.2",
 		"typescript": "npm:@typescript/typescript6@^6.0.2",
-		"typescript-eslint": "^8.73.0",
-		"typescript-to-lua": "^1.37.4"
+		"typescript-eslint": "^8.75.0",
+		"typescript-to-lua": "^1.37.5"
 	}
 }

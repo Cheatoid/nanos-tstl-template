@@ -2,13 +2,11 @@
 
 [![nanos-tstl-types npm](https://img.shields.io/npm/v/@cheatoid/nanos-tstl-types?label=nanos-tstl-types)](https://www.npmjs.com/package/@cheatoid/nanos-tstl-types)
 [![typescript-to-lua npm](https://img.shields.io/npm/v/typescript-to-lua?label=typescript--to--lua)](https://www.npmjs.com/package/typescript-to-lua)
-[![luck release](https://img.shields.io/github/v/release/esoware/luck?label=luck)](https://github.com/esoware/luck)
 
 A [copier](https://copier.readthedocs.io/) template that scaffolds a
 TypeScriptToLua project for [Nanos World](https://nanos-world.com). Generated
 projects get a `src/{Client,Server,Shared}` layout, configurable Lua output
-(in place or `dist/`), ESLint and Prettier for TypeScript,
-[luck](https://github.com/esoware/luck) for Lua checks, and Nanos World API
+(in place or `dist/`), ESLint and Prettier for TypeScript, and Nanos World API
 declarations from npm.
 
 ## Requirements
@@ -43,8 +41,7 @@ By default tstl emits Lua in place: `src/{Client,Server,Shared}` maps onto
 `{Client,Server,Shared}` at the package root. Passing `out_dir=./dist` emits
 into `dist/{Client,Server,Shared}` instead; `npm run deploy` then syncs those
 folders back to the package root alongside the UI assets and
-`lualib_bundle.lua`. The `lua:lint` / `lua:check` / `lua:fmt` scripts follow
-the chosen directory automatically. `deploy.mjs` reads `outDir` from
+`lualib_bundle.lua`. `deploy.mjs` reads `outDir` from
 `tsconfig.json` at runtime, so it works for both choices without templating.
 
 Copier writes `.copier-answers.yml` into the project, recording the template
