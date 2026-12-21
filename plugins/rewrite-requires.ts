@@ -8,7 +8,7 @@ import * as tstl from "typescript-to-lua"
 // so rewrite them per emitting file: same-side modules drop their side
 // prefix (require("api.lua")), cross-side modules keep the package-root
 // relative path (require("Shared/config.lua")). The searcher does not add
-// the ".lua" extension, so it is appended here — but only when the resolved
+// the ".lua" extension, so it is appended here - but only when the resolved
 // path actually exists, checked in the same order the searcher uses.
 const SIDES = new Set(["Client", "Server", "Shared"])
 

@@ -18,6 +18,7 @@ declarations from npm.
 
 ```sh
 copier copy --trust --defaults --skip-tasks \
+  -d package_type=game-mode \
   -d project_name="My Cool Mode" \
   -d project_slug=my-cool-mode \
   https://github.com/Cheatoid/nanos-tstl-template \
@@ -28,21 +29,39 @@ npm install
 npm run build
 ```
 
-`project_slug` defaults to a kebab-case version of `project_name`, so you can
-pass only `project_name`. Useful flags:
+`project_slug` defaults to a kebab-case version of `project_name`, and
+`author` defaults to empty (fill it in later in `package.json`), so
+`--defaults` runs unattended if you pass only `project_name`. Useful flags:
 
+- `-d package_type=game-mode`: scaffold a `game-mode` instead of a `script` package
 - `--skip-tasks`: skip the template's `git init` task
 - `--vcs-ref=v0.3.5`: pin a template version instead of latest `main`
-- `-d out_dir=./dist`: emit Lua into `dist/` instead of in place (see below)
+- `-d out_dir=./`: emit Lua in place instead of into `dist/` (see below)
 
 ### Output directory
 
-By default tstl emits Lua in place: `src/{Client,Server,Shared}` maps onto
-`{Client,Server,Shared}` at the package root. Passing `out_dir=./dist` emits
-into `dist/{Client,Server,Shared}` instead; `npm run deploy` then syncs those
-folders back to the package root alongside the UI assets and
-`lualib_bundle.lua`. `deploy.mjs` reads `outDir` from
-`tsconfig.json` at runtime, so it works for both choices without templating.
+Everything the build produces stays in the output folder — nothing is copied
+to the package root. By default tstl emits Lua into `dist/`:
+`src/{Client,Server,Shared}` maps onto `dist/{Client,Server,Shared}` and
+`npm run build` writes `Package.toml` there as well, so `dist/` is a complete
+package the game can be pointed at (symlink/junction). Passing `out_dir=./`
+emits in place instead, straight into `{Client,Server,Shared}` at the project
+root. `copy-assets.mjs` reads `outDir` from `tsconfig.json` at runtime, so it
+works for both choices without templating.
+
+`Package.toml` is filled in from `package.json` — `title`, `author` and
+`version` for `[meta]`, plus `package_type` (`script` or `game-mode`) which
+picks the generated section (`[script]` or `[game_mode]`). Game-mode extras
+come from package.json too: `compatible_maps`, `packages_requirements`,
+`assets_requirements` and `custom_settings` are emitted when present, so
+rebuilding never wipes values you set there. The require() rewriter needs the
+file in the output folder to detect the package root while emitting.
+
+After compiling, `npm run copy-assets` copies every non-TypeScript file under
+`src/` into that folder, preserving the directory structure — tstl only emits
+`.lua`, so html/css/js and any other assets would otherwise never reach it —
+and parks `lualib_bundle.lua` in `Shared/`, since nanos clients only download
+`Client/` and `Shared/`.
 
 Copier writes `.copier-answers.yml` into the project, recording the template
 URL and commit.
@@ -65,3 +84,7 @@ Declarations come from [`@cheatoid/nanos-tstl-types`](https://www.npmjs.com/pack
 push to `main`. `tsconfig.json` lists the package under `compilerOptions.types`,
 so `npm install` is all a project needs. After a Nanos World API update, run
 `npm update @cheatoid/nanos-tstl-types` inside the project.
+
+## License
+
+MIT License

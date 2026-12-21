@@ -10,13 +10,27 @@ npm install
 
 ## Commands
 
-- `npm run build` - compile TypeScript to Lua and deploy assets
+- `npm run build` - write `Package.toml`, compile TypeScript to Lua and copy assets into the output folder
 - `npm run dev` - rebuild on change (nodemon watch)
 - `npm run watch` - compile only, watch mode
-- `npm run clean` - remove build output (`dist/`, `Client/`, `Server/`, `Shared/`)
+- `npm run copy-assets` - copy non-TypeScript files from `src/` into the output folder
+- `npm run clean` - remove build output (`dist/`)
 - `npm run lint` / `npm run format` - ESLint / Prettier
 
-## Nanos API types
+## Output
+
+`npm run build` writes everything into `dist/`: `Package.toml`, the
+`Client/`, `Server/` and `Shared/` folders (emitted `.lua` plus any
+non-TypeScript files from `src/`), and `lualib_bundle.lua` inside `Shared/`.
+Nothing is copied to the project root.
+
+`Package.toml` is generated from `package.json`: `title`, `author` and
+`version` go into `[meta]`, and `package_type` (`script` or `game-mode`)
+picks the `[script]` or `[game_mode]` section. For game-modes, set
+`compatible_maps`, `packages_requirements`, `assets_requirements` and
+`custom_settings` in `package.json` and they are emitted on every build.
+
+## Nanos World API types
 
 The Nanos World declarations ship as the
 [`@cheatoid/nanos-tstl-types`](https://www.npmjs.com/package/@cheatoid/nanos-tstl-types)

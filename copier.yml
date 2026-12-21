@@ -15,6 +15,11 @@ project_name:
   type: str
   help: "Human-readable project name (e.g. 'My Cool Mode')"
 
+author:
+  type: str
+  help: "Author name (optional, can be filled in later)"
+  default: ""
+
 project_slug:
   type: str
   help: "Package/directory name (kebab-case, no spaces)"
@@ -22,11 +27,19 @@ project_slug:
 
 out_dir:
   type: str
-  help: "Directory tstl emits Lua into. './' emits in place (Client/, Server/, Shared/ at package root); './dist' emits into dist/ and deploy copies it out."
-  default: "./"
+  help: "Directory tstl emits Lua into. './' emits in-place (Client/, Server/, Shared/ at project root); './dist' emits into dist/, which also gets Package.toml, the assets and lualib_bundle.lua - a complete package."
+  default: "./dist"
   choices:
     - "./"
     - "./dist"
+
+package_type:
+  type: str
+  help: "Nanos package type: 'script' generates a [script] section, 'game-mode' generates [game_mode] with compatible_maps and custom_settings."
+  default: "script"
+  choices:
+    - "script"
+    - "game-mode"
 
 _answers_file: .copier-answers.yml
 
