@@ -7,7 +7,10 @@
 // package.json's package_type picks the section ([script] or [game_mode]), and
 // the arrays/tables in it are read from package.json too, so rebuilding never
 // wipes values you set there.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+//
+// A hand-written Package.toml at the rootDir root takes priority: it is copied
+// into the output folder verbatim and package.json is not read at all.
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { readJsonc } from "./jsonc.mjs"
@@ -16,8 +19,16 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 
 const tsconfig = join(root, "tsconfig.json")
 const config = existsSync(tsconfig) ? readJsonc(tsconfig) : {}
-const { outDir = "./dist" } = config.compilerOptions ?? {}
+const { outDir = "./dist", rootDir = "./src" } = config.compilerOptions ?? {}
 const out = resolve(root, outDir)
+
+const customToml = resolve(root, rootDir, "Package.toml")
+if (existsSync(customToml)) {
+	mkdirSync(out, { recursive: true })
+	copyFileSync(customToml, join(out, "Package.toml"))
+	console.log(`Copied ${join(rootDir, "Package.toml")} into ${join(outDir, "Package.toml")} (custom file, package.json ignored)`)
+	process.exit(0)
+}
 
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"))
 const title = pkg.title ?? pkg.name
