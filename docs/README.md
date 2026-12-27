@@ -1,18 +1,14 @@
 # nanos-tstl-template
 
 [![nanos-tstl-types npm](https://img.shields.io/npm/v/@cheatoid/nanos-tstl-types?label=nanos-tstl-types)](https://www.npmjs.com/package/@cheatoid/nanos-tstl-types)
-[![typescript-to-lua npm](https://img.shields.io/npm/v/typescript-to-lua?label=typescript--to--lua)](https://www.npmjs.com/package/typescript-to-lua)
+[![typescript-to-lua npm](https://img.shields.io/npm/v/typescript-to-lua?label=typescript-to-lua)](https://www.npmjs.com/package/typescript-to-lua)
 
-A [copier](https://copier.readthedocs.io/) template that scaffolds a
-TypeScriptToLua project for [Nanos World](https://nanos-world.com). Generated
-projects get a `src/{Client,Server,Shared}` layout, configurable Lua output
-(in place or `dist/`), ESLint and Prettier for TypeScript, and Nanos World API
-declarations from npm.
+Copier template for developing [Nanos World](https://nanos-world.com) projects with TypeScriptToLua (TSTL).
 
 ## Requirements
 
-- Node.js 18+ and npm
-- copier: `uv tool install copier` (or `pipx install copier`)
+- [Node.js 26+ and npm](https://nodejs.org/en/download)
+- [Copier](https://copier.readthedocs.io/en/stable/), installed with `uv tool install copier` or `pipx install copier`
 
 ## Create a project
 
@@ -29,61 +25,72 @@ npm install
 npm run build
 ```
 
-`project_slug` defaults to a kebab-case version of `project_name`, and
-`author` defaults to empty (fill it in later in `package.json`), so
-`--defaults` runs unattended if you pass only `project_name`. Useful flags:
+`package_type` defaults to `script`.  
+`project_slug` defaults to a lowercase, hyphenated form of `project_name`.  
+`author` defaults to an empty string.
 
-- `-d package_type=game-mode`: scaffold a `game-mode` instead of a `script` package
-- `--skip-tasks`: skip the template's `git init` task
-- `--vcs-ref=v0.3.5`: pin a template version instead of latest `main`
-- `-d out_dir=./`: emit Lua in place instead of into `dist/` (see below)
+Use `--vcs-ref=v0.5.0` to pin a template version.  
+`--skip-tasks` skips the template's `git init` task.
 
-### Output directory
+## Package type
 
-Everything the build produces stays in the output folder — nothing is copied
-to the package root. By default tstl emits Lua into `dist/`:
-`src/{Client,Server,Shared}` maps onto `dist/{Client,Server,Shared}` and
-`npm run build` writes `Package.toml` there as well, so `dist/` is a complete
-package the game can be pointed at (symlink/junction). Passing `out_dir=./`
-emits in place instead, straight into `{Client,Server,Shared}` at the project
-root. `copy-assets.mjs` reads `outDir` from `tsconfig.json` at runtime, so it
-works for both choices without templating.
+The `package_type` field in `package.json` selects the section generated in
+`Package.toml`. Set it during scaffolding or change it in `package.json`.
 
-`Package.toml` is filled in from `package.json` — `title`, `author` and
-`version` for `[meta]`, plus `package_type` (`script` or `game-mode`) which
-picks the generated section (`[script]` or `[game_mode]`). Game-mode extras
-come from package.json too: `compatible_maps`, `packages_requirements`,
-`assets_requirements` and `custom_settings` are emitted when present, so
-rebuilding never wipes values you set there. The require() rewriter needs the
-file in the output folder to detect the package root while emitting.
+| Value       | TOML section  | Type-specific fields                 |
+| ----------- | ------------- | ------------------------------------ |
+| `script`    | `[script]`    | `compatible_game_modes`              |
+| `game-mode` | `[game_mode]` | `compatible_maps`, `custom_settings` |
 
-After compiling, `npm run copy-assets` copies every non-TypeScript file under
-`src/` into that folder, preserving the directory structure — tstl only emits
-`.lua`, so html/css/js and any other assets would otherwise never reach it —
-and parks `lualib_bundle.lua` in `Shared/`, since nanos clients only download
-`Client/` and `Shared/`.
+For a script, `compatible_game_modes` lists compatible game modes.
+For a game mode, `compatible_maps` lists maps to highlight when starting a new
+game from the main menu. `custom_settings` generates the `[custom_settings]`
+table; the server can read these values with `Server.GetCustomSettings()`.
 
-Copier writes `.copier-answers.yml` into the project, recording the template
-URL and commit.
+Both package types support `title`, `author`, and `version` for `[meta]`, plus
+`packages_requirements` and `assets_requirements`. The generator reads these
+fields from `package.json` each time it builds.
+
+## Build output
+
+Run `npm run build` to generate `Package.toml`, compile TypeScript to Lua, and
+copy assets into `dist/`. The build writes:
+
+- `dist/Package.toml`
+- `dist/Client/`, `dist/Server/`, and `dist/Shared/`
+- Non-TypeScript files from `src/`, copied into the matching output paths
+- `dist/Shared/lualib_bundle.lua`
+
+The build does not copy files to the project root. `dist/` contains the package
+output and can be used as the package directory, including through a symlink or
+junction.
+
+If `src/Package.toml` exists, the build copies it to `dist/Package.toml` and
+does not generate TOML from `package.json`.
+
+Other commands:
+
+- `npm run watch` regenerates `Package.toml` and compiles TypeScript in watch mode.
+- `npm run copy-assets` copies non-TypeScript files from `src/` into `dist/`.
+- `npm run clean` removes `dist/`.
+- `npm run lint` and `npm run format` run ESLint and Prettier.
 
 ## Update a project
 
-Inside a generated project:
+Run this from a generated project's directory:
 
 ```sh
 copier update --trust --defaults
 ```
 
-The project directory must be clean in git. Files you edited (like
-`package.json`) may conflict; copier stops and lets you resolve them.
+Commit or stash local changes first. Copier can stop for conflicts when local
+edits overlap template changes.
 
-## Nanos World types
+## Nanos World API types
 
-Declarations come from [`@cheatoid/nanos-tstl-types`](https://www.npmjs.com/package/@cheatoid/nanos-tstl-types) on npm, regenerated by
-[Cheatoid/nanos-tstl-gen](https://github.com/Cheatoid/nanos-tstl-gen) on every
-push to `main`. `tsconfig.json` lists the package under `compilerOptions.types`,
-so `npm install` is all a project needs. After a Nanos World API update, run
-`npm update @cheatoid/nanos-tstl-types` inside the project.
+The project uses API declarations from
+[`@cheatoid/nanos-tstl-types`](https://www.npmjs.com/package/@cheatoid/nanos-tstl-types).
+Run `npm update @cheatoid/nanos-tstl-types` to update them.
 
 ## License
 

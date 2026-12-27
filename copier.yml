@@ -25,14 +25,6 @@ project_slug:
   help: "Package/directory name (kebab-case, no spaces)"
   default: "{{ project_name | lower | replace(' ', '-') }}"
 
-out_dir:
-  type: str
-  help: "Directory tstl emits Lua into. './' emits in-place (Client/, Server/, Shared/ at project root); './dist' emits into dist/, which also gets Package.toml, the assets and lualib_bundle.lua - a complete package."
-  default: "./dist"
-  choices:
-    - "./"
-    - "./dist"
-
 package_type:
   type: str
   help: "Nanos package type: 'script' generates a [script] section, 'game-mode' generates [game_mode] with compatible_maps and custom_settings."
