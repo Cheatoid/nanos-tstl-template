@@ -3,7 +3,7 @@
 [![nanos-tstl-types npm](https://img.shields.io/npm/v/@cheatoid/nanos-tstl-types?label=nanos-tstl-types)](https://www.npmjs.com/package/@cheatoid/nanos-tstl-types)
 [![typescript-to-lua npm](https://img.shields.io/npm/v/typescript-to-lua?label=typescript-to-lua)](https://www.npmjs.com/package/typescript-to-lua)
 
-Copier template for developing [Nanos World](https://nanos-world.com) projects with TypeScriptToLua (TSTL).
+Copier template for developing [Nanos World](https://nanos-world.com) projects with [TypeScriptToLua](https://github.com/TypeScriptToLua/TypescriptToLua) (TSTL).
 
 ## Requirements
 
@@ -77,10 +77,10 @@ Other commands:
 
 ## Update a project
 
-Run this from a generated project's directory:
+From a generated project's directory, run:
 
 ```sh
-copier update --trust --defaults
+npm run template:update
 ```
 
 Commit or stash local changes first. Copier can stop for conflicts when local
