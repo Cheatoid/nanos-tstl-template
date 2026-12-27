@@ -1,6 +1,6 @@
 {
 	"private": true,
-	"name": "{{ project_slug }}",
+	"name": "{{ (_copier_conf.dst_path.name or project_name) | lower | replace(' ', '-') }}",
 	"title": "{{ project_name }}",
 	"author": "{{ author }}",
 	"version": "0.0.1",

@@ -16,7 +16,6 @@ Copier template for developing [Nanos World](https://nanos-world.com) projects w
 copier copy --trust --defaults --skip-tasks \
   -d package_type=game-mode \
   -d project_name="My Cool Mode" \
-  -d project_slug=my-cool-mode \
   https://github.com/Cheatoid/nanos-tstl-template \
   ./my-cool-mode
 
@@ -25,11 +24,12 @@ npm install
 npm run build
 ```
 
-`package_type` defaults to `script`.  
-`project_slug` defaults to a lowercase, hyphenated form of `project_name`.  
+`package_type` defaults to `script`. The output directory name sets the npm
+package name, lowercased with spaces replaced by hyphens. When the destination
+is the current directory, the template derives the name from `project_name`.
 `author` defaults to an empty string.
 
-Use `--vcs-ref=v0.5.0` to pin a template version.  
+Use `--vcs-ref=v0.6.0` to pin a template version.  
 `--skip-tasks` skips the template's `git init` task.
 
 ## Package type
@@ -48,13 +48,15 @@ game from the main menu. `custom_settings` generates the `[custom_settings]`
 table; the server can read these values with `Server.GetCustomSettings()`.
 
 Both package types support `title`, `author`, and `version` for `[meta]`, plus
-`packages_requirements` and `assets_requirements`. The generator reads these
-fields from `package.json` each time it builds.
+`packages_requirements` and `assets_requirements`.  
+The generator reads these fields from `package.json` each time unless
+`src/Package.toml` exists.
 
 ## Build output
 
 Run `npm run build` to generate `Package.toml`, compile TypeScript to Lua, and
-copy assets into `dist/`. The build writes:
+copy assets into `dist/`.  
+The build writes:
 
 - `dist/Package.toml`
 - `dist/Client/`, `dist/Server/`, and `dist/Shared/`
@@ -89,7 +91,7 @@ edits overlap template changes.
 ## Nanos World API types
 
 The project uses API declarations from
-[`@cheatoid/nanos-tstl-types`](https://www.npmjs.com/package/@cheatoid/nanos-tstl-types).
+[`@cheatoid/nanos-tstl-types`](https://www.npmjs.com/package/@cheatoid/nanos-tstl-types).  
 Run `npm update @cheatoid/nanos-tstl-types` to update them.
 
 ## License

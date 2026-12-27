@@ -20,11 +20,6 @@ author:
   help: "Author name (optional, can be filled in later)"
   default: ""
 
-project_slug:
-  type: str
-  help: "Package/directory name (kebab-case, no spaces)"
-  default: "{{ project_name | lower | replace(' ', '-') }}"
-
 package_type:
   type: str
   help: "Nanos package type: 'script' generates a [script] section, 'game-mode' generates [game_mode] with compatible_maps and custom_settings."
