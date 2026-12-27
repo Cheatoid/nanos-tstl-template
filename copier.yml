@@ -32,3 +32,5 @@ _answers_file: .copier-answers.yml
 
 _tasks:
   - ["git", "init"]
+  - ["npm", "install"]
+  - ["npm", "run", "build"]
