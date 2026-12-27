@@ -29,7 +29,7 @@ package name, lowercased with spaces replaced by hyphens. When the destination
 is the current directory, the template derives the name from `project_name`.
 `author` defaults to an empty string.
 
-Use `--vcs-ref=v0.6.0` to pin a template version.  
+Use `--vcs-ref=v0.6.2` to pin a template version.  
 `--skip-tasks` skips the template's `git init` task.
 
 ## Package type
