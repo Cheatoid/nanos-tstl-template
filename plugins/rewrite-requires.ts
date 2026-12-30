@@ -46,7 +46,7 @@ interface EmitFile {
 // The package root is the nearest ancestor containing Package.toml.
 function findPkgRoot(start: string): string {
 	let dir = start
-	for (;;) {
+	while (true) {
 		if (fs.existsSync(path.join(dir, "Package.toml"))) return dir
 		const parent = path.dirname(dir)
 		if (parent === dir) return start
@@ -58,7 +58,7 @@ function findPkgRoot(start: string): string {
 // (e.g. Server/Packages). Find it by walking up to a dir containing it.
 function findPackagesDir(start: string): string | undefined {
 	let dir = start
-	for (;;) {
+	while (true) {
 		const candidate = path.join(dir, "Packages")
 		if (fs.existsSync(candidate) && fs.statSync(candidate).isDirectory()) return candidate
 		const parent = path.dirname(dir)
